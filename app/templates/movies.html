@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}电影库 - AI智能电影推荐系统{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>电影库</h1>
+    <p>支持按照电影名、类型、导演、演员和简介内容进行搜索。</p>
+</section>
+<section class="search-box">
+    <form method="get" action="/movies">
+        <input type="text" name="keyword" placeholder="例如：科幻、喜剧、张艺谋、校园欺凌" value="{{ keyword }}">
+        <button class="btn primary" type="submit">搜索</button>
+        <a class="btn secondary" href="/movies">重置</a>
+    </form>
+</section>
+<section class="section">
+    <div class="section-title"><h2>共找到 {{ movies|length }} 部电影</h2></div>
+    <div class="movie-grid">
+        {% for movie in movies %}
+        {% include 'components/movie_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

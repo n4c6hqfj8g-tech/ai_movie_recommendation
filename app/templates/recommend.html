@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}智能推荐 - AI智能电影推荐系统{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>智能电影推荐</h1>
+    <p>输入喜欢的电影类型、关键词和最低评分，系统会根据文本相似度与电影热度生成推荐结果。</p>
+</section>
+<section class="recommend-panel">
+    <form method="post" action="/recommend" class="recommend-form">
+        <label>喜欢的类型</label>
+        <input type="text" name="genres" placeholder="例如：科幻 悬疑 喜剧 动画" value="{{ form_data.genres }}">
+        <label>兴趣关键词</label>
+        <input type="text" name="keyword" placeholder="例如：亲情、冒险、校园、机器人、破案" value="{{ form_data.keyword }}">
+        <label>最低评分</label>
+        <select name="min_rating">
+            {% for value in ['0','6','7','8','9'] %}
+            <option value="{{ value }}" {% if form_data.min_rating == value %}selected{% endif %}>{{ value }} 分以上</option>
+            {% endfor %}
+        </select>
+        <button class="btn primary full" type="submit">生成推荐结果</button>
+    </form>
+    <div class="algorithm-card">
+        <h3>推荐算法说明</h3>
+        <p>系统把电影标题、类型、导演、演员和简介合并为文本特征，使用 TF-IDF 计算关键词权重，再用余弦相似度衡量用户兴趣和电影内容的匹配程度。</p>
+    </div>
+</section>
+{% if results %}
+<section class="section">
+    <div class="section-title"><h2>为你推荐 {{ results|length }} 部电影</h2></div>
+    <div class="movie-grid">
+        {% for movie in results %}
+        {% include 'components/movie_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

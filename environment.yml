@@ -1,0 +1,12 @@
+name: ai_movie_recommendation
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - Flask==3.0.3
+      - pandas==2.2.2
+      - scikit-learn==1.5.1
+      - numpy==1.26.4

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}首页 - AI智能电影推荐系统{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <span class="badge">Graduation Project</span>
+        <h1>AI智能电影推荐系统</h1>
+        <p>基于 Python Flask、TF-IDF 文本特征提取和余弦相似度算法，为用户推荐更符合兴趣的电影。</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="/recommend">开始智能推荐</a>
+            <a class="btn secondary" href="/movies">浏览电影库</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>系统核心能力</h3>
+        <p>电影信息管理、关键词检索、兴趣推荐、相似电影推荐、推荐接口展示。</p>
+    </div>
+</section>
+<section class="stats-grid">
+    <div class="stat-card"><h2>{{ stats.total_movies }}</h2><p>电影数量</p></div>
+    <div class="stat-card"><h2>{{ stats.avg_rating }}</h2><p>平均评分</p></div>
+    <div class="stat-card"><h2>{{ stats.max_rating }}</h2><p>最高评分</p></div>
+</section>
+<section class="section">
+    <div class="section-title">
+        <h2>热门高分电影</h2>
+        <a href="/movies">查看全部 →</a>
+    </div>
+    <div class="movie-grid">
+        {% for movie in movies %}
+        {% include 'components/movie_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

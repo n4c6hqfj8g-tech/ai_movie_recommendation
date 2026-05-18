@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}项目说明 - AI智能电影推荐系统{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>项目说明</h1>
+    <p>本页面可直接用于毕业设计答辩介绍。</p>
+</section>
+<section class="about-grid">
+    <div class="about-card"><h3>一、项目背景</h3><p>随着电影资源不断增加，用户很难快速找到感兴趣的影片。本系统通过智能推荐算法，帮助用户根据兴趣偏好发现合适电影。</p></div>
+    <div class="about-card"><h3>二、技术栈</h3><p>后端使用 Python + Flask，数据处理使用 Pandas，推荐算法使用 Scikit-learn，前端使用 HTML、CSS、JavaScript。</p></div>
+    <div class="about-card"><h3>三、核心算法</h3><p>系统采用 TF-IDF 提取电影文本特征，使用余弦相似度计算用户兴趣与电影之间的匹配程度，并结合评分和热度生成综合推荐结果。</p></div>
+    <div class="about-card"><h3>四、系统功能</h3><p>包含首页展示、电影库搜索、智能推荐、电影详情、相似电影推荐、JSON接口等功能，满足毕业设计完整性要求。</p></div>
+    <div class="about-card"><h3>五、项目亮点</h3><p>项目结构清晰，部署简单，页面美观，算法可解释，适合人工智能专业学生进行答辩展示和后续扩展。</p></div>
+    <div class="about-card"><h3>六、可扩展方向</h3><p>后续可接入用户登录、评分收藏、数据库 MySQL、爬虫采集豆瓣/猫眼电影数据、协同过滤算法等功能。</p></div>
+</section>
+{% endblock %}

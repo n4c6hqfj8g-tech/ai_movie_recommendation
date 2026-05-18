@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }} - 电影详情{% endblock %}
+{% block content %}
+<section class="detail-hero">
+    <div class="detail-poster" style="background-image: url('{{ movie.poster }}')"></div>
+    <div class="detail-info">
+        <span class="badge">{{ movie.year }}</span>
+        <h1>{{ movie.title }}</h1>
+        <p class="score">评分：{{ movie.rating }} / 10　热度：{{ movie.popularity }}</p>
+        <p><b>类型：</b>{{ movie.genres }}</p>
+        <p><b>导演：</b>{{ movie.director }}</p>
+        <p><b>演员：</b>{{ movie.actors }}</p>
+        <p class="detail-desc">{{ movie.description }}</p>
+        <a class="btn primary" href="/recommend">按我的兴趣推荐</a>
+    </div>
+</section>
+<section class="section">
+    <div class="section-title"><h2>相似电影推荐</h2></div>
+    <div class="movie-grid">
+        {% for movie in similar_movies %}
+        {% include 'components/movie_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

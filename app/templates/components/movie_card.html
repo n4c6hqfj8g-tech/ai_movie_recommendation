@@ -1,0 +1,11 @@
+<a class="movie-card" href="/movie/{{ movie.movie_id }}">
+    <div class="poster" style="background-image: url('{{ movie.poster }}')"></div>
+    <div class="movie-info">
+        <div class="movie-top">
+            <h3>{{ movie.title }}</h3>
+            <span>{{ movie.rating }}</span>
+        </div>
+        <p class="meta">{{ movie.year }} · {{ movie.genres }}</p>
+        <p class="desc">{{ movie.description }}</p>
+    </div>
+</a>
